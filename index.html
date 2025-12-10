@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bier & Battle – Stammseite</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Offizielle Stammseite von Bier & Battle – Die Stämme. Teamgeist, Humor, Bier und gemeinsame Schlachten.">
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --bg-alt: #11141b;
+      --accent: #f5b342;
+      --accent-soft: rgba(245, 179, 66, 0.15);
+      --text: #f2f2f2;
+      --muted: #9ca3af;
+      --danger: #ef4444;
+      --border: #1f2933;
+      --card: #151924;
+      --radius: 16px;
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0, #020617 55%, #020617 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      background: rgba(15,23,42,0.8);
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.35);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 30% 30%, #facc15, #b45309);
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.55);
+      font-size: 20px;
+    }
+
+    .logo-text-main {
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      font-size: 14px;
+    }
+
+    .logo-text-sub {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.15em;
+    }
+
+    nav {
+      display: flex;
+      gap: 12px;
+      font-size: 13px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    nav a {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      color: var(--muted);
+      transition: all 0.18s ease-out;
+    }
+
+    nav a:hover {
+      border-color: rgba(148,163,184,0.5);
+      color: var(--text);
+      background: rgba(15,23,42,0.8);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.5fr);
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+
+    @media (max-width: 800px) {
+      header {
+        border-radius: 20px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.5);
+      background: rgba(15,23,42,0.8);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      margin-bottom: 12px;
+      color: var(--muted);
+    }
+
+    .badge span {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 10px rgba(34,197,94,0.9);
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 4vw, 36px);
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero-lead {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 18px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(148,163,184,0.35);
+      color: var(--muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(120deg, #facc15, #f97316);
+      color: #111827;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.5);
+      transition: transform 0.12s ease-out, box-shadow 0.12s ease-out;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.65);
+    }
+
+    .btn-ghost {
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.5);
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-ghost span {
+      font-size: 15px;
+    }
+
+    .hero-note {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    .hero-card {
+      background: radial-gradient(circle at top, rgba(250,204,21,0.12), rgba(15,23,42,1));
+      border-radius: 24px;
+      border: 1px solid rgba(148,163,184,0.4);
+      padding: 18px 18px 20px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .hero-card-title {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .hero-card-pill {
+      font-size: 11px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.6);
+      border: 1px solid rgba(148,163,184,0.4);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-card-list {
+      list-style: none;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .hero-card-list li {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .hero-card-list li span {
+      font-size: 14px;
+    }
+
+    .hero-card-footer {
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px dashed rgba(148,163,184,0.3);
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    section {
+      margin-bottom: 32px;
+      padding: 20px 18px;
+      background: rgba(15,23,42,0.85);
+      border-radius: var(--radius);
+      border: 1px solid rgba(31,41,55,0.95);
+      box-shadow: var(--shadow);
+    }
+
+    section h2 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    section p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .grid {
+        grid-template-columns: minmax(0,1fr);
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      padding: 12px 12px 14px;
+    }
+
+    .card h3 {
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      font-size: 13px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    ul.rules {
+      list-style: none;
+      margin-top: 6px;
+      padding-left: 0;
+    }
+
+    .rules li {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .rules li span {
+      font-size: 16px;
+      line-height: 1.2;
+    }
+
+    .highlight {
+      background: var(--accent-soft);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      border: 1px dashed rgba(245,179,66,0.6);
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.2fr);
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 700px) {
+      .two-col {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .list-clean {
+      list-style: none;
+      padding-left: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .list-clean li {
+      margin-bottom: 4px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(15,23,42,0.9);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+     <div class="logo-wrap">
+  <div 
+    style="
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      height:72px;
+      width:72px;
+      border:3px solid #f5b342;
+      border-radius:14px;
+      overflow:hidden;
+      box-shadow:0 0 16px rgba(245,179,66,0.55);
+      background-color:#221d13;
+    ">
+    <img src="logo.png" 
+         alt="Bier & Battle Logo" 
+         style="height:100%; width:auto;">
+  </div>
+
+  <div style="margin-left:12px;">
+    <div class="logo-text-main">Bier &amp; Battle</div>
+    <div class="logo-text-sub">Stamm · Die Stämme</div>
+  </div>
+</div>
+        <div>
+          <div class="logo-text-main">Bier &amp; Battle</div>
+          <div class="logo-text-sub">Stamm &bull; Die Stämme</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#about">Über uns</a>
+        <a href="#rules">Regeln</a>
+        <a href="#diplomacy">Diplomatie</a>
+        <a href="#join">Beitreten</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero">
+        <div>
+          <div class="badge">
+            <span></span> Stamm aktiv &amp; hilfsbereit
+          </div>
+          <h1>Bier, <span>Battle</span> &amp; Teamgeist.</h1>
+          <p class="hero-lead">
+            Wir sind ein kleiner, entspannter Stamm mit Fokus auf Zusammenarbeit, Humor
+            und soliden Deff-Wänden. Niemand kämpft allein – und nach der Schlacht
+            wird der Krug gehoben.
+          </p>
+
+          <div class="hero-tags">
+            <div class="tag">freundlich</div>
+            <div class="tag">hilfsbereit</div>
+            <div class="tag">anfängerfreundlich</div>
+            <div class="tag">bierliebend</div>
+          </div>
+
+          <div class="hero-actions">
+            <button class="btn-primary" onclick="document.getElementById('join').scrollIntoView({behavior:'smooth'})">
+              Dem Stamm beitreten
+            </button>
+            <button class="btn-ghost" onclick="document.getElementById('diplomacy').scrollIntoView({behavior:'smooth'})">
+              <span>⚔️</span> Diplomatie anfragen
+            </button>
+          </div>
+
+          <p class="hero-note">
+            Hinweis: Wir eignen uns besonders für Spieler, die aktiv sind, aber keinen
+            Stress-Stamm suchen – lieber Struktur, Unterstützung und ein bisschen Bier-Humor. 🍻
+          </p>
+        </div>
+
+        <aside class="hero-card">
+          <div class="hero-card-heading">
+            <div class="hero-card-title">Stamminfos auf einen Blick</div>
+            <div class="hero-card-pill">
+              🍺 &nbsp;Bier &amp; Battle
+            </div>
+          </div>
+
+          <ul class="hero-card-list">
+            <li><span>⚔️</span> Fokus: Teamplay, Deff &amp; ruhiger Aufbau</li>
+            <li><span>🧱</span> Ideal für: aktive Anfänger &amp; entspannte Strategen</li>
+            <li><span>🤝</span> Unterstützung: Tipps, Deff-Hilfe &amp; Ressourcen</li>
+            <li><span>🍻</span> Humor: Pflicht – Salz nur in Maßen</li>
+          </ul>
+
+          <div class="hero-card-footer">
+            <div>„Niemand kämpft allein – wir sind der Stammtisch an deiner Front.“</div>
+            <div>– Stammführung</div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Über uns -->
+      <section id="about">
+        <h2>Über unseren Stamm</h2>
+        <p>
+          <strong>Bier &amp; Battle</strong> ist ein Stamm, in dem es nicht nur um harte
+          Angriffe und perfekte Off-Timings geht, sondern auch um ein entspanntes
+          Miteinander. Wir legen Wert auf:
+        </p>
+
+        <div class="grid">
+          <div class="card">
+            <div class="pill"><span class="pill-dot"></span>Teamgeist</div>
+            <h3>Gemeinsam statt gegeneinander</h3>
+            <p>
+              Wir helfen uns gegenseitig mit Tipps, Deff und Ressourcen. Fragen sind
+              ausdrücklich erwünscht – niemand wird ausgelacht, nur weil er neu ist.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="pill"><span class="pill-dot"></span>Humor</div>
+            <h3>Humor ist Pflicht</h3>
+            <p>
+              Ernst im Kampf, locker im Chat. Wir mögen entspannten Umgang und ein
+              bisschen Trash-Talk – aber respektvoll und ohne Drama.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="pill"><span class="pill-dot"></span>Struktur</div>
+            <h3>Kein Chaos, kein Hardcore-Zwang</h3>
+            <p>
+              Es gibt sinnvolle Absprachen und Unterstützung, aber keinen 24/7-Online-Zwang.
+              Reales Leben geht immer vor – wir spielen aus Spaß, nicht aus Pflicht.
+            </p>
+          </div>
+        </div>
+
+        <div class="highlight">
+          Aktuell sind wir ein kleiner Stamm mit enger Kommunikation. Es gibt zwei
+          befreundete Spieler in einem anderen Stamm – eine spätere Fusion ist
+          grundsätzlich denkbar, wenn es für beide Seiten sinnvoll ist.
+        </div>
+      </section>
+
+      <!-- Regeln -->
+      <section id="rules">
+        <h2>Stammregeln</h2>
+        <p>Damit Bier &amp; Battle funktioniert, brauchen wir ein paar einfache Regeln:</p>
+
+        <ul class="rules">
+          <li><span>✅</span> <strong>Aktivität:</strong> Bitte regelmäßig einloggen, Berichte lesen und auf Anfragen reagieren.</li>
+          <li><span>✅</span> <strong>Respekt:</strong> Kein Flaming, keine Beleidigungen – weder intern noch extern.</li>
+          <li><span>✅</span> <strong>Hilfe:</strong> Bei Angriffen &amp; Stresslagen melden – wir lassen niemanden hängen.</li>
+          <li><span>✅</span> <strong>Absprache:</strong> Größere Aktionen &amp; Fusionsideen immer mit der Stammführung absprechen.</li>
+          <li><span>🍺</span> <strong>Bier-Faktor:</strong> Bier ist willkommen, aber kein Muss – Humor schon. 😉</li>
+        </ul>
+
+        <div class="highlight">
+          Kurzfassung: Sei kein Idiot, hilf deinen Nachbarn, und wir kommen alle weiter.
+        </div>
+      </section>
+
+      <!-- Diplomatie -->
+      <section id="diplomacy">
+        <h2>Diplomatie &amp; NAP</h2>
+        <div class="two-col">
+          <div>
+            <p>
+              Wir sind offen für <strong>NAPs</strong>, <strong>Bündnisse</strong>
+              und faire Absprachen mit anderen Stämmen – besonders mit Stämmen, in
+              denen bereits Freunde oder bekannte Spieler unterwegs sind.
+            </p>
+            <p style="margin-top:6px;">
+              Ziel ist ein stabiles Umfeld für Wachstum, gemeinsame Aktionen und
+              sinnvolle Fronten – ohne sinnlose Kleinkriege.
+            </p>
+          </div>
+          <div>
+            <ul class="list-clean">
+              <li>⚔️ Anfragen bitte mit:</li>
+              <li>• Stammname &amp; Tag</li>
+              <li>• Kurzinfo zur Ausrichtung</li>
+              <li>• aktuelle(n) Front-/Konfliktlage(n)</li>
+              <li>• gewünschte Art der Zusammenarbeit</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="highlight">
+          Diplomatie-Anfragen am besten direkt ingame per Nachricht an die
+          Stammführung (z. B. <strong>Lukas</strong>) senden. Wir antworten in der
+          Regel zeitnah – je nach Bierstand. 🍻
+        </div>
+      </section>
+
+      <!-- Join -->
+      <section id="join">
+        <h2>Dem Stamm beitreten</h2>
+        <p>
+          Du möchtest zu <strong>Bier &amp; Battle</strong> kommen? Sehr gut – hier ist,
+          was wir suchen und wie du dich meldest:
+        </p>
+
+        <div class="two-col">
+          <div>
+            <h3 style="font-size:14px;margin-bottom:4px;">Wen wir suchen:</h3>
+            <ul class="list-clean">
+              <li>• aktive Spieler (auch Anfänger) mit Lust zu lernen</li>
+              <li>• Leute mit Humor und Teamgeist</li>
+              <li>• keine Solisten, die nur für sich spielen</li>
+            </ul>
+          </div>
+          <div>
+            <h3 style="font-size:14px;margin-bottom:4px;">So bewirbst du dich:</h3>
+            <ul class="list-clean">
+              <li>• Schicke ingame eine kurze Nachricht an <strong>Lukas</strong></li>
+              <li>• Schreib kurz: Aktivität, Erfahrung, Spielstil</li>
+              <li>• Optional: dein Bier-Favorit 🍺</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="highlight">
+          Kein Roman nötig – eine ehrliche, kurze Nachricht reicht völlig aus.
+          Wenn es passt, bekommst du eine Einladung.
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Bier &amp; Battle &middot; Stammseite für Die Stämme · „Niemand kämpft allein – und nach der Schlacht wird angestoßen.“ 🍻
+    </footer>
+  </div>
+</body>
+</html>
